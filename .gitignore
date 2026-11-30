@@ -1,0 +1,19 @@
+# Build output
+target/
+build/
+out/
+
+# Node
+node_modules/
+frontend/node_modules/
+dist/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Local config & logs
+.env
+*.log

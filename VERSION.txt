@@ -1,0 +1,35 @@
+ResumeScreen AI — BUILD 2026-10-13 (v6: apply-gated flow, resume mandatory, no student percentages, no-test warning, attempted-count only, one attempt)
+
+Verify you have the new build: this file must exist at the zip root.
+
+New in this build:
+1. App opens on REGISTRATION ("Create student or recruiter account"), not login.
+2. After registering you go to the LOGIN page (no auto-login into dashboard).
+3. "Already registered? Login" link below the registration form.
+4. Job cards show an APPLY button (no "not shortlisted" stamps on unapplied jobs).
+5. Apply asks: name, phone, email, CGPA, course, resume (pre-filled from profile).
+6. Matching/shortlisting runs ONLY after applying. Resume upload alone does nothing.
+7. "My applications" tab: how many jobs you applied for + shortlisted state.
+8. Recruiter rankings show ONLY applicants with full details (phone, email, CGPA, course).
+9. Shortlist notification names the job + links the assessment (bell is clickable).
+10. Long personalized test result messages (pass / fail).
+11. Recruiter analytics: applied → shortlisted → attempted exam, per job.
+12. Admin control center: students / recruiters / jobs tables + platform analytics.
+
+Demo logins: admin@demo.com / admin123 · recruiter1@demo.com / rec123 · student1@demo.com / stu123
+
+Run backend:  cd backend  →  mvnw.cmd spring-boot:run   (first run downloads Maven + dependencies, takes a few minutes)
+Run frontend: cd frontend →  npm install  →  npm run dev   →  open http://localhost:5173
+
+13. Resume is MANDATORY when applying (attach in the dialog or have one saved).
+14. Students never see match percentages, skill-gap analysis, or shortlisted badges —
+    shortlisted status arrives only via the notification bell. Recruiters see everything.
+
+15. Recruiter is warned when sending shortlist notifications for a job with no
+    assessment yet (students would otherwise get a test link to nothing).
+
+16. Students see 'Test submitted' + score/cutoff/total only — pass/fail verdict is
+    recruiter-only, delivered via manual notification. One attempt per test max.
+
+17. Student post-submit view shows only 'Test submitted' + attempted/total
+    questions — score, cutoff and verdict are recruiter-only.

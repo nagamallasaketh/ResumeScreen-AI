@@ -1,0 +1,10 @@
+#!/bin/sh
+# Maven Wrapper script (Unix)
+WRAPPER_JAR="$(dirname "$0")/.mvn/wrapper/maven-wrapper.jar"
+WRAPPER_PROPS="$(dirname "$0")/.mvn/wrapper/maven-wrapper.properties"
+if [ -z "$JAVA_HOME" ]; then
+  JAVA_CMD="java"
+else
+  JAVA_CMD="$JAVA_HOME/bin/java"
+fi
+exec "$JAVA_CMD" -Dmaven.multiModuleProjectDirectory="$(dirname "$0")" -cp "$WRAPPER_JAR" org.apache.maven.wrapper.MavenWrapperMain "$@"
